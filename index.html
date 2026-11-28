@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador · Examen Final Integrador ICAT</title>
+  <meta name="description" content="Simulacros del Examen Final Integrador de Introducción a las Ciencias del Agua y a la Tecnología, en tres niveles de dificultad y con calificación automática.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4z' fill='%230b5394'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="envoltura marca">
+      <svg class="gota" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4C22 18 12 30 12 42a20 20 0 0 0 40 0C52 30 42 18 32 4z"/></svg>
+      <div>
+        <h1>Simulador del Examen Final Integrador</h1>
+        <p>Introducción a las Ciencias del Agua y a la Tecnología (ICAT) · USM</p>
+      </div>
+    </div>
+  </header>
+
+  <div id="barra" class="barra" hidden>
+    <div class="envoltura barra-in">
+      <span id="barra-info" class="barra-info"></span>
+      <nav id="indice" class="indice" aria-label="Desafíos"></nav>
+      <span class="prog" title="Preguntas respondidas"><span class="prog-bar"><i id="barra-prog-bar"></i></span><span id="barra-prog">0/0</span></span>
+      <span id="reloj" class="reloj">00:00</span>
+      <button class="btn sec mini" data-acc="formulario" type="button">Formulario</button>
+      <button class="btn sec mini" data-acc="salir" type="button" title="Guardar y volver al inicio">Salir</button>
+      <button id="btn-entregar" class="btn mini" data-acc="entregar" type="button">Entregar</button>
+    </div>
+  </div>
+
+  <main class="envoltura">
+    <section id="inicio">
+      <div id="en-curso" class="en-curso" hidden></div>
+      <div class="tarjeta">
+        <h2>1. Elige el nivel</h2>
+        <div id="niveles" class="niveles"></div>
+      </div>
+      <div class="tarjeta fila-opc">
+        <div>
+          <h2>2. Modo</h2>
+          <label class="radio"><input type="radio" name="modo" value="examen" checked> <span><b>Examen</b>: cronometrado; se califica todo al entregar.</span></label>
+          <label class="radio"><input type="radio" name="modo" value="practica"> <span><b>Práctica</b>: compruebas cada pregunta y ves la solución al momento; al comprobar, esa respuesta queda fija.</span></label>
+        </div>
+        <div>
+          <h2>3. Tiempo</h2>
+          <select id="tiempo" aria-label="Tiempo">
+            <option value="120">120 minutos</option>
+            <option value="180">180 minutos</option>
+            <option value="90">90 minutos (presión extra)</option>
+            <option value="0">Sin límite</option>
+          </select>
+        </div>
+        <div>
+          <h2>4. Semilla</h2>
+          <div class="semilla"><input id="semilla" type="number" min="1" step="1" inputmode="numeric" aria-label="Semilla"><button class="btn sec" data-acc="azar" type="button" title="Otra semilla al azar">Al azar</button></div>
+          <p class="ayuda">Cada semilla genera un examen distinto. Con la misma semilla repites el mismo examen.</p>
+        </div>
+      </div>
+      <div class="comenzar"><button class="btn grande" data-acc="comenzar" type="button">Comenzar</button></div>
+
+      <div class="tarjeta">
+        <h2>Cómo se califica</h2>
+        <ul class="lista">
+          <li>Seis desafíos, 100 puntos (D1 15, D2 20, D3 15, D4 10, D5 20, D6 20). La nota en escala de 0 a 5 es el puntaje ÷ 20.</li>
+          <li>Respuestas numéricas: se aceptan con un margen de ±2 % (o el margen que indique la pregunta). Puedes escribir 0,165 o 0.165, y 12.500 o 12500.</li>
+          <li>Selección múltiple: cada opción mal marcada resta. En la auditoría del tren, marcar un bloque correcto como inconsistente descuenta.</li>
+          <li>Respuestas abiertas: rúbrica con criterios. El sistema propone las casillas según las ideas que detecta y tú las ajustas comparando con la respuesta modelo. Si pasas el límite de palabras, el puntaje se reduce a la mitad.</li>
+          <li>Los datos de los casos son hipotéticos; los del Distrito (fuentes, plantas, entidades) son los del territorio. Tus respuestas e historial se guardan solo en este navegador.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h2>Historial</h2>
+        <div id="historial"></div>
+      </div>
+    </section>
+
+    <section id="examen" hidden>
+      <div id="resumen" class="resumen" hidden></div>
+      <div id="contenido"></div>
+      <div class="fin-examen"><button class="btn grande" data-acc="entregar" type="button">Entregar y calificar</button></div>
+    </section>
+  </main>
+
+  <aside id="formulario" class="formulario" hidden aria-label="Formulario">
+    <div class="form-cab"><b>Formulario</b><button class="btn sec mini" data-acc="cerrar-form" type="button">Cerrar</button></div>
+    <ul id="formulario-lista"></ul>
+  </aside>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true">
+    <div class="modal-caja">
+      <p id="modal-texto"></p>
+      <div class="modal-acc"><button id="modal-cancel" class="btn sec" type="button">Seguir respondiendo</button><button id="modal-ok" class="btn" type="button">Aceptar</button></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" hidden role="status"></div>
+
+  <footer class="pie envoltura">Simulador de práctica. No reemplaza el examen oficial ni sus instrucciones.</footer>
+
+  <script src="js/banco.js"></script>
+  <script src="js/examen.js"></script>
+  <script src="js/figuras.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
