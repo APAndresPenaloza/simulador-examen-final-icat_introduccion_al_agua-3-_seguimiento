@@ -53,6 +53,18 @@ Genera 300 exámenes por nivel y verifica que las respuestas correctas sumen 100
 
 En el navegador, `index.html?autotest=1&nivel=3&semilla=5` llena las respuestas correctas desde la página, entrega y deja el resultado en el título (`AUTOTEST 100/100`). Con `autotest=2` llena respuestas erróneas para revisar la corrección.
 
+## Cómo se desarrolla
+
+Con [Spec Kit](https://github.com/github/spec-kit): primero se escribe qué debe hacer, después cómo, y solo entonces se cambia el código.
+
+| Dónde | Qué hay |
+|---|---|
+| [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Las reglas que todo cambio respeta |
+| [`specs/001-examen-final-icat/`](specs/001-examen-final-icat/spec.md) | Qué hace el simulador (`spec.md`), cómo está hecho (`plan.md`) y qué se comprobó (`tasks.md`) |
+| `pruebas/` | Al menos una prueba por cada requisito `FR-xxx` |
+
+`npm test` corre todas las pruebas, también en un navegador si Playwright está instalado. Deben pasar antes de subir un cambio a `main`.
+
 ## Aviso
 
 Es una herramienta de práctica. Los datos de los casos son hipotéticos; los datos del Distrito (fuentes, plantas, entidades) provienen de fuentes públicas. El examen real puede plantear otras preguntas.

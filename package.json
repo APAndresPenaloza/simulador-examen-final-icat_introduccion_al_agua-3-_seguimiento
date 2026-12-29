@@ -1,0 +1,9 @@
+{
+  "name": "simulador-examen-final-icat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Simulador del Examen Final Integrador de ICAT. Se abre con index.html, sin instalar nada.",
+  "scripts": {
+    "test": "node --test \"pruebas/*.test.js\""
+  }
+}
